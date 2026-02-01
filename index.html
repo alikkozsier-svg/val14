@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Une petite question 🙂</title>
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f5, #ffe4e6);
+      color:#111827;
+      overflow:hidden;
+    }
+    .card{
+      width:min(560px, 92vw);
+      background:#ffffffde;
+      border:1px solid #ffffffa0;
+      border-radius:22px;
+      box-shadow: 0 16px 42px rgba(0,0,0,.14);
+      padding:28px 22px;
+      text-align:center;
+      backdrop-filter: blur(8px);
+      position:relative;
+    }
+    h1{ margin:0 0 10px; font-size:24px; }
+    p{ margin:8px 0; font-size:16px; line-height:1.5; }
+    .small{ margin-top:14px; font-size:13px; opacity:.8; }
+    .btns{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border:0;
+      padding:12px 16px;
+      border-radius:14px;
+      font-size:15px;
+      font-weight:650;
+      cursor:pointer;
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+      transition: transform .08s ease, opacity .2s ease;
+    }
+    button:active{ transform: scale(.98); }
+    #oui{ background:#ef4444; color:white; }
+    #non{ background:white; color:#111827; }
+
+    /* Hearts (hidden until OUI) */
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      display:none;
+    }
+    .heart{
+      position:absolute;
+      width:14px;
+      height:14px;
+      background:#ef444480;
+      transform: rotate(45deg);
+      border-radius:3px;
+      animation: floatUp 4.8s linear infinite;
+      opacity:0;
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:14px;
+      height:14px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ left:0; top:-7px; }
+
+    @keyframes floatUp{
+      0%   { transform: translateY(40px) rotate(45deg); opacity:0; }
+      15%  { opacity:1; }
+      100% { transform: translateY(-520px) rotate(45deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts" id="hearts"></div>
+
+    <h1 id="titre">Salut 🙂</h1>
+    <p id="texte">Est-ce que tu voudrais bien être ma Valentine ?</p>
+
+    <div class="btns" id="btns">
+      <button id="oui">Oui 😊</button>
+      <button id="non">Non</button>
+    </div>
+
+    <div class="small" id="small">Aucune pression.</div>
+  </div>
+
+  <script>
+    const titre = document.getElementById("titre");
+    const texte = document.getElementById("texte");
+    const btns  = document.getElementById("btns");
+    const small = document.getElementById("small");
+    const hearts = document.getElementById("hearts");
+
+    function startHearts(){
+      hearts.style.display = "block";
+      hearts.innerHTML = "";
+      for(let i=0;i<18;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.style.left = (Math.random()*100) + "%";
+        h.style.animationDelay = (Math.random()*2.5) + "s";
+        h.style.opacity = 0.4 + Math.random()*0.6;
+        hearts.appendChild(h);
+      }
+    }
+
+    document.getElementById("oui").addEventListener("click", () => {
+      titre.textContent = "Yayyy 😊💋";
+      texte.textContent = "À bientôt :))";
+      btns.style.display = "none";
+      small.textContent = "";
+      startHearts();
+    });
+
+    document.getElementById("non").addEventListener("click", () => {
+      titre.textContent = "Tout va bien 🙂";
+      texte.textContent = "Merci d’avoir répondu.";
+      btns.style.display = "none";
+      small.textContent = "";
+      hearts.style.display = "none";
+    });
+  </script>
+</body>
+</html>
